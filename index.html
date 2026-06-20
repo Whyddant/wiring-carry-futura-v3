@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Wiring Documentation for Suzuki Carry Futura 1.5 (2002)">
+    <title>Suzuki Carry Futura - Wiring Documentation v3.0</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="light-mode">
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <button class="toggle-sidebar" id="toggleSidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-branding">
+                    <h1 class="title">⚡ Suzuki Carry Futura 1.5</h1>
+                    <p class="subtitle">Custom Wiring System Documentation v3.0</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-wrapper">
+                    <input type="text" id="globalSearch" placeholder="🔍 Cari komponen..." class="search-input">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button id="toggleTheme" class="btn-icon" title="Toggle Dark/Light">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="exportPDF" class="btn-icon" title="Export PDF">
+                    <i class="fas fa-file-pdf"></i>
+                </button>
+                <button id="printBtn" class="btn-icon" title="Print">
+                    <i class="fas fa-print"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-results-container">
+            <h3>Hasil Pencarian</h3>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>📋 Daftar Isi</h2>
+                <button class="close-sidebar" id="closeSidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- QUICK ACCESS -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Akses Cepat</h3>
+                    <a href="#" class="nav-link" data-page="overview">
+                        <i class="fas fa-home"></i> Overview
+                    </a>
+                    <a href="#" class="nav-link" data-page="quick-start">
+                        <i class="fas fa-rocket"></i> Quick Start
+                    </a>
+                    <a href="#" class="nav-link" data-page="summary-table">
+                        <i class="fas fa-table"></i> Ringkasan Slot
+                    </a>
+                </div>
+
+                <!-- SYSTEM ARCHITECTURE -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Arsitektur Sistem</h3>
+                    <a href="#" class="nav-link" data-page="topology">
+                        <i class="fas fa-sitemap"></i> Topologi Distribusi
+                    </a>
+                    <a href="#" class="nav-link" data-page="power-flow">
+                        <i class="fas fa-plug"></i> Jalur Daya Utama
+                    </a>
+                    <a href="#" class="nav-link" data-page="grounding-system">
+                        <i class="fas fa-earth-americas"></i> Sistem Grounding
+                    </a>
+                </div>
+
+                <!-- BOX A SECTION -->
+                <div class="nav-section">
+                    <button class="nav-section-toggle">
+                        <i class="fas fa-chevron-right"></i>
+                        <h3 class="nav-section-title">BOX A (6-Gang)</h3>
+                    </button>
+                    <div class="nav-section-content">
+                        <a href="#" class="nav-link" data-page="box-a-overview">
+                            <i class="fas fa-info-circle"></i> Overview
+                        </a>
+                        <a href="#" class="nav-link" data-page="s1-starter">
+                            <span class="badge">S1</span> Starter Booster
+                        </a>
+                        <a href="#" class="nav-link" data-page="s2-horn">
+                            <span class="badge">S2</span> Klakson HI/LOW
+                        </a>
+                        <a href="#" class="nav-link" data-page="s3-foglamp">
+                            <span class="badge">S3</span> Foglamp Depan
+                        </a>
+                        <a href="#" class="nav-link" data-page="s4-compressor">
+                            <span class="badge">S4</span> Relay Kompresor AC
+                        </a>
+                        <a href="#" class="nav-link" data-page="s5-fan">
+                            <span class="badge">S5</span> Extra Fan Kondensor
+                        </a>
+                        <a href="#" class="nav-link" data-page="s6-blower">
+                            <span class="badge">S6</span> Relay Blower AC
+                        </a>
+                    </div>
+                </div>
+
+                <!-- BOX B SECTION -->
+                <div class="nav-section">
+                    <button class="nav-section-toggle">
+                        <i class="fas fa-chevron-right"></i>
+                        <h3 class="nav-section-title">BOX B (6-Gang)</h3>
+                    </button>
+                    <div class="nav-section-content">
+                        <a href="#" class="nav-link" data-page="box-b-overview">
+                            <i class="fas fa-info-circle"></i> Overview
+                        </a>
+                        <a href="#" class="nav-link" data-page="pw-right">
+                            <span class="badge">S1-S2</span> Power Window Kanan
+                        </a>
+                        <a href="#" class="nav-link" data-page="pw-left">
+                            <span class="badge">S3-S4</span> Power Window Kiri
+                        </a>
+                        <a href="#" class="nav-link" data-page="charger">
+                            <span class="badge">S5</span> Charger HP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SPECIAL SYSTEMS -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Sistem Khusus</h3>
+                    <a href="#" class="nav-link" data-page="central-lock">
+                        <i class="fas fa-lock"></i> Central Lock
+                    </a>
+                    <a href="#" class="nav-link" data-page="ac-system">
+                        <i class="fas fa-snowflake"></i> Sistem AC Lengkap
+                    </a>
+                </div>
+
+                <!-- REFERENCE & TOOLS -->
+                <div class="nav-section">
+                    <button class="nav-section-toggle">
+                        <i class="fas fa-chevron-right"></i>
+                        <h3 class="nav-section-title">Referensi & Tools</h3>
+                    </button>
+                    <div class="nav-section-content">
+                        <a href="#" class="nav-link" data-page="connectors">
+                            <i class="fas fa-link"></i> Pinout Soket
+                        </a>
+                        <a href="#" class="nav-link" data-page="color-legend">
+                            <i class="fas fa-palette"></i> Legenda Warna Kabel
+                        </a>
+                        <a href="#" class="nav-link" data-page="cable-specs">
+                            <i class="fas fa-ruler"></i> Spesifikasi Kabel
+                        </a>
+                        <a href="#" class="nav-link" data-page="bom">
+                            <i class="fas fa-list"></i> Bill of Materials
+                        </a>
+                        <a href="#" class="nav-link" data-page="simulator">
+                            <i class="fas fa-gamepad"></i> Wiring Simulator
+                        </a>
+                    </div>
+                </div>
+
+                <!-- INSTALLATION -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Instalasi</h3>
+                    <a href="#" class="nav-link" data-page="checklist">
+                        <i class="fas fa-tasks"></i> Installation Checklist
+                    </a>
+                    <a href="#" class="nav-link" data-page="troubleshooting">
+                        <i class="fas fa-wrench"></i> Troubleshooting
+                    </a>
+                </div>
+
+                <!-- DOCUMENTATION -->
+                <div class="nav-section">
+                    <h3 class="nav-section-title">Dokumentasi</h3>
+                    <a href="#" class="nav-link" data-page="safety">
+                        <i class="fas fa-exclamation-triangle"></i> Safety Notes
+                    </a>
+                    <a href="#" class="nav-link" data-page="technical-notes">
+                        <i class="fas fa-book"></i> Technical Notes
+                    </a>
+                    <a href="#" class="nav-link" data-page="faq">
+                        <i class="fas fa-question-circle"></i> FAQ
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="version-badge">Ver. 3.0</div>
+                <p class="last-updated">Last updated: 2026</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content" id="mainContent">
+            <div class="content-wrapper" id="contentWrapper">
+                <!-- Content will be loaded here -->
+            </div>
+        </main>
+
+        <!-- RIGHT PANEL - QUICK INFO -->
+        <aside class="quick-panel" id="quickPanel">
+            <div class="quick-panel-header">
+                <h3>ℹ️ Quick Info</h3>
+                <button class="close-panel" id="closeQuickPanel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="quick-panel-content" id="quickPanelContent">
+                <p>Pilih komponen untuk melihat informasi cepat</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Suzuki Carry Futura Wiring Documentation. Internal Use Only.</p>
+            <div class="footer-links">
+                <a href="#" id="feedbackBtn">Report Issue</a> |
+                <a href="#" id="contributorBtn">Contribute</a> |
+                <a href="#" id="versionBtn">Changelog</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Report Issue / Feedback</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="feedbackForm" class="modal-form">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select name="type">
+                        <option>Issue Report</option>
+                        <option>Suggestion</option>
+                        <option>Typo/Error</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="5" placeholder="Describe your feedback..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Email (optional)</label>
+                    <input type="email" name="email" placeholder="your@email.com">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Send</button>
+                    <button type="button" class="btn-secondary modal-close">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/app.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/simulator.js" defer></script>
+    <script src="js/ui-interactions.js" defer></script>
+</body>
+</html>
